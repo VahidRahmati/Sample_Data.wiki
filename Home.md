@@ -37,7 +37,7 @@ Each of the `demo_CaIBB_FHN` and `demo_CaIBB_QGIF` scripts have 11 steps (parts)
 + The fluorescence trace is imported in `Step 1`, where you need to set the directory to its file.
 + You can determine the sampling rate (in units of [Hz]) used to recorded the fluorescence trace in `Step 2`. This parameter determines the temporal resolution of the recorded fluorescence trace and is important for the inversion, as well as the converting the inferred spiking times from units of [frame] to [ms]; see `Step 11`.
 + A polynomial de-trending method is provided in `Step 4` to remove the low frequency drifts from the given fluorescence trace (Rahmati et al. 2016). In this step, you can select the degree of the polynomial which will be fitted to the drifts; either 3 or 4.
-+ The main parameters of the generative model and the priors can be set in `Step 5 and 7`. The internal parameters of the VBA-toolbox, including those for controlling the outputs which are displayed during inversion, can be set in `Step 7`.
++ The main parameters of the generative model and the priors can be set in `Step 5` and `Step 7`. The internal parameters of the VBA-toolbox, including those for controlling the outputs which are displayed during inversion, can be set in `Step 7`.
 + The displayed inferred [Ca2+] kinetics (see Figure 2) have been already added by [50] nM as the baseline [Ca2+]. You can change this baseline in `Step 9`:  
 ```matlab
 Calcium_basal = 50;         % in [nM], the basal [Ca2+] concentration  
