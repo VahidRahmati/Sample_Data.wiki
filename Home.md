@@ -56,7 +56,6 @@ by default it has been set to 6 ms. This means that after each detected spike ev
 
 To prevent the small fluctuation on the inferred membrane potential from being falsely detected as spiking events we reject all such fluctuations within the refractory period of the inferred spiking events. We any other threshold passing from negative to positive for the next 6 ms to prevent false spike detection from potential high frequency fluctuations in the inferred membrane potentials.
 
-
 $$
 \dot x = f(x,u,\phi)
 $$
