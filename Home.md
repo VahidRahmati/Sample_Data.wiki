@@ -19,7 +19,9 @@ We proposed a new method called CaBBI (Rahmati et al. 2016): *c*alcium imaging 
 CaBBI uses biophysical generative models of fluorescence data. The generative model is composed of evolution and observation equations. The evolution equation contains the differential equations governing the dynamics of the spiking model, calcium channel, and [Ca2+] kinetics. The generated [Ca2+] kinetics are then mapped nonlinearly to the fluorescence kinetics through the  observation equation. For a given fluoresce trace, the task is to infer the quantities of interest causing this trace; e.g. the underlying membrane potential (thus, spikes/burst), [Ca2+] kinetics, and etc. For inversion, CaBBI uses a well-established variational Bayesian method implemented in the VBA-toolbox (Daunizeau et al. 2014).
 
 <!-- insert an image -->
-![](https://github.com/VahidRahmati/Sample_Data/blob/master/Fig%201.png)
+<p align="center">
+<img src="https://github.com/VahidRahmati/Sample_Data/blob/master/Fig%201.png" width="700">
+</p>
 > **Figure 1. CaBBI**
 Graph illustrating CaBBI's generative model and its inversion, which are comprised of evolution (i.e., a neuron model) and observation equations. The represented hierarchy in the graph displays how neuronal dynamics relate to fluorescence traces; adapted from (Rahmati et al. 2016).
 
@@ -33,7 +35,10 @@ The script will automatically remove the low frequency drifts from the given tra
 The `demo_CaIBB_FHN` and `demo_CaIBB_QGIF` invert the FHN and QGIF generative models, respectively, for the given fluorescence trace. As sample fluorescence traces, these codes automatically download and then invert the traces which have been originally published by CaBBI ([see this link](https://figshare.com/s/e524c1d214d411e5869c06ec4b8d1f61)). These *in-vitro* data were recorded from neonatal hippocampal tissues. Note in this age, the fluorescence transients have relatively very slow rising phases, which makes the inversions effectively more difficult. The trace will be automatically pre-processed so that its slow temporal drifts are removed. The pre-processed trace is then used to invert the generative model; i.e. FHN model in `demo_CaIBB_FHN`, and QGIF model in `demo_CaIBB_QGIF`. After inversion, the inferred membrane potential, spiking event times, and [Ca2+] kinetics will be plotted in new figure:
 
 <!-- insert an image -->
-![](https://github.com/VahidRahmati/Sample_Data/blob/master/Sampel_DemoFHN.png)
+<p align="center">
+<img src="https://github.com/VahidRahmati/Sample_Data/blob/master/Sampel_DemoFHN.png" width="600">
+</p>
+
 > **Figure 2. Sample results of the CaBBI**
 Sample results of the `demo_CaIBB_FHN`. First row: The  pre-processed fluorescence trace, Second row: The inferred [Ca2+] kinetics, Third row: the inferred membrane potentials, Fourth row: the inferred spiking event times, obtained by thresholding the inferred membrane potentials. Note the inferred [Ca2+] kinetics (second row) and membrane potentials (third row) show the corresponding posterior means. The black dashed line is the spike (or event) detection threshold (see `Step 10`).  
 
