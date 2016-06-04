@@ -1,17 +1,20 @@
 CaBBI: calcium imaging analysis using biophysical models and Bayesian inference
 ===============
-Table of Contents
-- [Calcium imaging technique](#calcium-imaging-technique)
-- [CaBBI A new method to calcium imaging analysis](#caBBI-A-new-method-to-calcium-imaging-analysis)
-  - [Apply CaBBI to your data in two steps](#Apply-CaBBI-to-your-data)
+ **Table of Contents**
 
+- [Calcium imaging technique](#calcium-imaging-technique)
+- [CaBBI A new method to calcium imaging analysis](#cabbi-a-new-method-to-calcium-imaging-analysis)
+  - [Apply CaBBI to your data in two simple steps](#apply-cabbi-to-your-data-in-two-simple-steps)
+  - [CaBBI demo codes](#cabbi-demo-codes)
+
+{:toc}
 In the following we describe the  
 
 # Calcium imaging technique
 Calcium imaging technique has been used to monitor the neuronal activity of both individual neurons and neuronal populations. The data acquired by this technique are fluorescence traces which encode the change in (intracellular) calcium concentration ([Ca2+]). The firing activities are encoded as fluorescence transients, comprised of a rising phase and a decaying phase. In brief, when a neuron fires, [Ca2+] elevates (rising phase) due to the opening of voltage-gated calcium channels (mainly L-type channels), which allows for Ca2+ influx to the cytoplasm. This initial increase is then decayed exponentially by removal mechanisms such as pumping and buffering (decaying phase).           
 The accurate reconstruction of firing activity (like spike trains) from fluorescence traces is restricted because of e.g. noise, the low temporal resolution (in regular recording configurations), as well as by an indirect nonlinear relationship between [Ca2+] kinetics and the membrane potential.
 
-# CaBBI A new method to calcium imaging analysis
+# CaBBI: A new method to calcium imaging analysis
 We proposed a new method called CaBBI (Rahmati et al. 2016): *c*alcium imaging *a*nalysis using *b*iophysical models and *B*ayesian inference. This method has several remarkable advantages over previously introduced methods, including the template matching and machine learning methods. The main advantages are as follows. First, CaBBI incorporates biophysical mechanisms of spike and/or burst generation, by using the spiking and bursting neuron models. Using such priors allows for a much more reliable inference about firing events. Second, it can intrinsically be adapted to fluorescence transients with different rise and/or decay times. In particular, it can even reconstruct the firing events from relatively slowly rising fluorescence transients, which are typical for recordings with new genetically-encoded calcium indicators. Third, CaBBI not only reconstruct the firing patterns, but also estimates the biophysical quantities such as membrane potential, [Ca2+] kinetics, and some of voltage-gated currents/conductances. For more details, see (Rahmati et al. 2016).  
 CaBBI uses biophysical generative models of fluorescence data. The generative model is composed of evolution and observation equations. The evolution equation contains the differential equations governing the dynamics of the spiking model, calcium channel, and [Ca2+] kinetics. The generated [Ca2+] kinetics are then mapped nonlinearly to the fluorescence kinetics through the  observation equation. For a given fluoresce trace, the task is to infer the quantities of interest causing this trace; e.g. the underlying membrane potential (thus, spikes/burst), [Ca2+] kinetics, and etc. For inversion, CaBBI uses a well-established variational Bayesian method implemented in the VBA-toolbox (Daunizeau et al. 2014).
 
@@ -20,8 +23,9 @@ CaBBI uses biophysical generative models of fluorescence data. The generative mo
 > **Figure 1. CaBBI**
 Graph illustrating CaBBI's generative model and its inversion, which are comprised of evolution (i.e., a neuron model) and observation equations. The represented hierarchy in the graph displays how neuronal dynamics relate to fluorescence traces; adapted from (Rahmati et al. 2016).
 
-As two examples of spiking models, we used the well-known Fitzhugh-Nagumo (FHN) model and the Quadratic-Gaussian Integrate-and-Fire model (QGIF). The QGIF model is a new I&F model which does not require any reset condition neither for producing the upstroke phase of the spike nor for its re-polarization phase (Rahmati et al. 2016).    
-## Apply CaBBI to your data in two steps 
+As two examples of spiking models, we used the well-known Fitzhugh-Nagumo (FHN) model and the Quadratic-Gaussian Integrate-and-Fire model (QGIF). The QGIF model is a new I&F model which does not require any reset condition neither for producing the upstroke phase of the spike nor for its re-polarization phase (Rahmati et al. 2016). 
+   
+## Apply CaBBI to your data in "two simple steps" 
 Currently, we have provided `demo_CaIBB_FHN` and `demo_CaIBB_QGIF` which invert the FHN and QGIF generative models, respectively, for the given fluorescence trace. You can select either of them to apply to your data. Each script has 11 Steps (parts); see the next section for more details. However, to quickly apply CaBBI to your calcium imaging data, you just need to select simply: i) in `Step 1`, determine the directory to your fluorescence trace (as a vector), and ii) in `Step 2`, determine the sampling rate (in [ms]) used to record this trace. Then, run the code.
 The script will automatically remove the low frequency drifts from the given trace, and invert the generative model for this pre-processed trace. The main inferred parameters and variables will be stored in an array called CaBBI (see `Step 11`).
 
