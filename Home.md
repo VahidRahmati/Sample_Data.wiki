@@ -15,17 +15,17 @@ Calcium imaging technique has been used to monitor the neuronal activity of both
 The accurate reconstruction of firing activity (like spike trains) from fluorescence traces is restricted because of e.g. noise, the low temporal resolution (in regular recording configurations), as well as by an indirect nonlinear relationship between [Ca2+] kinetics and the membrane potential.
 
 # CaBBI: A new method to calcium imaging analysis
-We proposed a new method called CaBBI (Rahmati et al. 2016): *c*alcium imaging *a*nalysis using *b*iophysical models and *B*ayesian inference. This method has several remarkable advantages over previously introduced methods, including the template matching and machine learning methods. The main advantages are as follows. First, CaBBI incorporates biophysical mechanisms of spike and/or burst generation, by using the spiking and bursting neuron models. Using such priors allows for a much more reliable inference about firing events. Second, it can intrinsically be adapted to fluorescence transients with different rise and/or decay times. In particular, it can even reconstruct the firing events from relatively slowly rising fluorescence transients, which are typical for recordings with new genetically-encoded calcium indicators. Third, CaBBI not only reconstruct the firing patterns, but also estimates the biophysical quantities such as membrane potential, [Ca2+] kinetics, and some of voltage-gated currents/conductances. For more details, see (Rahmati et al. 2016).  
-CaBBI uses biophysical generative models of fluorescence data. The generative model is composed of evolution and observation equations. The evolution equation contains the differential equations governing the dynamics of the spiking model, calcium channel, and [Ca2+] kinetics. The generated [Ca2+] kinetics are then mapped nonlinearly to the fluorescence kinetics through the  observation equation. For a given fluoresce trace, the task is to infer the quantities of interest causing this trace; e.g. the underlying membrane potential (thus, spikes/burst), [Ca2+] kinetics, and etc. For inversion, CaBBI uses a well-established variational Bayesian method implemented in the VBA-toolbox (Daunizeau et al. 2014).
+We proposed a new method called CaBBI [Rahmati et al. 2016][1CaBBI]: *c*alcium imaging *a*nalysis using *b*iophysical models and *B*ayesian inference. This method has several remarkable advantages over previously introduced methods, including the template matching and machine learning methods. The main advantages are as follows. First, CaBBI incorporates biophysical mechanisms of spike and/or burst generation, by using the spiking and bursting neuron models. Using such priors allows for a much more reliable inference about firing events. Second, it can intrinsically be adapted to fluorescence transients with different rise and/or decay times. In particular, it can even reconstruct the firing events from relatively slowly rising fluorescence transients, which are typical for recordings with new genetically-encoded calcium indicators. Third, CaBBI not only reconstruct the firing patterns, but also estimates the biophysical quantities such as membrane potential, [Ca2+] kinetics, and some of voltage-gated currents/conductances. For more details, see [Rahmati et al. 2016][1CaBBI].  
+CaBBI uses biophysical generative models of fluorescence data. The generative model is composed of evolution and observation equations. The evolution equation contains the differential equations governing the dynamics of the spiking model, calcium channel, and [Ca2+] kinetics. The generated [Ca2+] kinetics are then mapped nonlinearly to the fluorescence kinetics through the  observation equation. For a given fluoresce trace, the task is to infer the quantities of interest causing this trace; e.g. the underlying membrane potential (thus, spikes/burst), [Ca2+] kinetics, and etc. For inversion, CaBBI uses a well-established variational Bayesian method implemented in the VBA-toolbox [Daunizeau et al. 2014][2VBA].
 
 <!-- insert an image -->
 <p align="center">
 <img src="https://github.com/VahidRahmati/Sample_Data/blob/master/Fig%201.png" width="700">
 </p>
 > **Figure 1. CaBBI**
-Graph illustrating CaBBI's generative model and its inversion, which are comprised of evolution (i.e., a neuron model) and observation equations. The represented hierarchy in the graph displays how neuronal dynamics relate to fluorescence traces; adapted from (Rahmati et al. 2016).
+Graph illustrating CaBBI's generative model and its inversion, which are comprised of evolution (i.e., a neuron model) and observation equations. The represented hierarchy in the graph displays how neuronal dynamics relate to fluorescence traces; adapted from [Rahmati et al. 2016][1CaBBI].
 
-As two examples of spiking models, we used the well-known Fitzhugh-Nagumo (FHN) model and the Quadratic-Gaussian Integrate-and-Fire model (QGIF). The QGIF model is a new I&F model which does not require any reset condition neither for producing the upstroke phase of the spike nor for its re-polarization phase (Rahmati et al. 2016). 
+As two examples of spiking models, we used the well-known Fitzhugh-Nagumo (FHN) model and the Quadratic-Gaussian Integrate-and-Fire model (QGIF). The QGIF model is a new I&F model which does not require any reset condition neither for producing the upstroke phase of the spike nor for its re-polarization phase [Rahmati et al. 2016][1CaBBI]. 
    
 ## Apply CaBBI to your data in "two simple steps" 
 Currently, we have provided `demo_CaIBB_FHN` and `demo_CaIBB_QGIF` which invert the FHN and QGIF generative models, respectively, for the given fluorescence trace. You can select either of them to apply to your data. Each script has 11 Steps (parts); see the next section for more details. However, to quickly apply CaBBI to your calcium imaging data, you just need to select simply: i) in `Step 1`, determine the directory to your fluorescence trace (as a vector), and ii) in `Step 2`, determine the sampling rate (in [ms]) used to record this trace. Then, run the code.
@@ -46,7 +46,7 @@ The main inferred quantities can be found in the structure array called `CaBBI` 
 Each of the `demo_CaIBB_FHN` and `demo_CaIBB_QGIF` scripts have 11 steps (parts), and each line is explained in a comment next to it. Nevertheless, here we briefly point to some hints:
 + The fluorescence trace is imported in `Step 1`, where you need to set the directory to its file.
 + You can determine the sampling rate (in units of [Hz]) used to recorded the fluorescence trace in `Step 2`. This parameter determines the temporal resolution of the recorded fluorescence trace and is important for the inversion, as well as the converting the inferred spiking times from units of [frame] to [ms]; see `Step 11`.
-+ A polynomial de-trending method is provided in `Step 4` to remove the low frequency drifts from the given fluorescence trace (Rahmati et al. 2016). In this step, you can select the degree of the polynomial which will be fitted to the drifts; either 3 or 4.
++ A polynomial de-trending method is provided in `Step 4` to remove the low frequency drifts from the given fluorescence trace [Rahmati et al. 2016][1CaBBI]. In this step, you can select the degree of the polynomial which will be fitted to the drifts; either 3 or 4.
 + The main parameters of the generative model and the priors can be set in `Step 5` and `Step 7`. The internal parameters of the VBA-toolbox, including those for controlling the outputs which are displayed during inversion, can be set in `Step 7`.
 + The displayed inferred [Ca2+] kinetics (see Figure 2) have been already added by [50] nM as the baseline [Ca2+]. You can change this baseline in `Step 9`:  
 ```matlab
@@ -94,8 +94,11 @@ The image legend here
 % matlab comment
 demo_CaIBB
 ```
-[Rahmati et al. 2016](http://www.sciencedirect.com/science/article/pii/S1053811915004231){:target="_blank"}
 
+[1CaBBI]: http://journals.plos.org/ploscompbiol/article?id=info:doi/10.1371/journal.pcbi.1004736/
+[2VBA]: http://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1003441/
+
+References
 [1] [Rahmati V, Kirmse K, Marković D, Holthoff K, Kiebel SJ (2016) Inferring Neuronal Dynamics from Calcium Imaging Data Using Biophysical Models and Bayesian Inference. PLoS Comput Biol 12(2): e1004736. doi:10.1371/journal.pcbi.1004736](http://journals.plos.org/ploscompbiol/article?id=info:doi/10.1371/journal.pcbi.1004736) 
 
 [2] [J. Daunizeau, V. Adam, L. Rigoux (2014), VBA: a probabilistic treatment of nonlinear models for neurobiological and behavioural data. PLoS Comp Biol 10(1): e1003441](http://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1003441)
