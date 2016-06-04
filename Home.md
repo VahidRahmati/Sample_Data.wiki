@@ -1,22 +1,21 @@
-CaBBI: calcium imaging analysis using biophysical models and Bayesian inference
+[WIKI](http://mbb-team.github.io/VBA-toolbox/wiki/) CaBBI: Calcium imaging analysis using biophysical models and Bayesian inference 
 ===============
- **Table of Contents**
+**Table of Contents**
 
 - [Calcium imaging technique](#calcium-imaging-technique)
 - [CaBBI A new method to calcium imaging analysis](#cabbi-a-new-method-to-calcium-imaging-analysis)
-  - [Apply CaBBI to your data in two simple steps](#apply-cabbi-to-your-data-in-two-simple-steps)
-  - [CaBBI demo codes](#cabbi-demo-codes)
+  - [Apply CaBBI to your data in "two simple steps"](#apply-cabbi-to-your-data-in-two-simple-steps)
+  - [CaBBI demo codes](#cabbi-demo-codes) 
 
-{:toc}
-In the following we describe the  
+This page describes the demo codes of CaBBI [Rahmati et al. 2016][1CaBBI], which is a novel for analyzing (deconvolving) calcium imaging data: CaBBI infers neuronal dynamics and parameters from calcium imaging data. This method has been implemented as `demo_CaIBB_FHN` and `demo_CaIBB_QGIF` in [VBA-toolbox](http://mbb-team.github.io/VBA-toolbox/wiki/).    
 
 # Calcium imaging technique
 Calcium imaging technique has been used to monitor the neuronal activity of both individual neurons and neuronal populations. The data acquired by this technique are fluorescence traces which encode the change in (intracellular) calcium concentration ([Ca2+]). The firing activities are encoded as fluorescence transients, comprised of a rising phase and a decaying phase. In brief, when a neuron fires, [Ca2+] elevates (rising phase) due to the opening of voltage-gated calcium channels (mainly L-type channels), which allows for Ca2+ influx to the cytoplasm. This initial increase is then decayed exponentially by removal mechanisms such as pumping and buffering (decaying phase).           
 The accurate reconstruction of firing activity (like spike trains) from fluorescence traces is restricted because of e.g. noise, the low temporal resolution (in regular recording configurations), as well as by an indirect nonlinear relationship between [Ca2+] kinetics and the membrane potential.
 
-# CaBBI: A new method to calcium imaging analysis
+# CaBBI: A novel method to calcium imaging analysis
 We proposed a new method called CaBBI [Rahmati et al. 2016][1CaBBI]: *c*alcium imaging *a*nalysis using *b*iophysical models and *B*ayesian inference. This method has several remarkable advantages over previously introduced methods, including the template matching and machine learning methods. The main advantages are as follows. First, CaBBI incorporates biophysical mechanisms of spike and/or burst generation, by using the spiking and bursting neuron models. Using such priors allows for a much more reliable inference about firing events. Second, it can intrinsically be adapted to fluorescence transients with different rise and/or decay times. In particular, it can even reconstruct the firing events from relatively slowly rising fluorescence transients, which are typical for recordings with new genetically-encoded calcium indicators. Third, CaBBI not only reconstruct the firing patterns, but also estimates the biophysical quantities such as membrane potential, [Ca2+] kinetics, and some of voltage-gated currents/conductances. For more details, see [Rahmati et al. 2016][1CaBBI].  
-CaBBI uses biophysical generative models of fluorescence data. The generative model is composed of evolution and observation equations. The evolution equation contains the differential equations governing the dynamics of the spiking model, calcium channel, and [Ca2+] kinetics. The generated [Ca2+] kinetics are then mapped nonlinearly to the fluorescence kinetics through the  observation equation. For a given fluoresce trace, the task is to infer the quantities of interest causing this trace; e.g. the underlying membrane potential (thus, spikes/burst), [Ca2+] kinetics, and etc. For inversion, CaBBI uses a well-established variational Bayesian method implemented in the VBA-toolbox [Daunizeau et al. 2014][2VBA].
+CaBBI uses biophysical generative models of fluorescence data. The generative model is composed of evolution and observation equations. The evolution equation contains the differential equations governing the dynamics of the spiking model, calcium channel, and [Ca2+] kinetics. The generated [Ca2+] kinetics are then mapped nonlinearly to the fluorescence kinetics through the  observation equation. For a given fluoresce trace, the task is to infer the quantities of interest causing this trace; e.g. the underlying membrane potential (thus, spikes/burst), [Ca2+] kinetics, and etc. For inversion, CaBBI uses a well-established variational Bayesian method implemented in the [VBA-toolbox](http://mbb-team.github.io/VBA-toolbox/wiki/); see also [Daunizeau et al. 2014][2VBA].
 
 <!-- insert an image -->
 <p align="center">
@@ -62,43 +61,17 @@ if (count > 1) && ( (j-indices(count-1)) > ceil(6/dt) )
 ```
 by default it has been set to 6 ms. This means that after each detected spike event, all the threshold crossing fluctuations within this period will be discarded. Note such fluctuations can be due to the noise in the inferred membrane potentials.
 
-+ The main results of the CaBBi are stored in the array [](CaBBI) in Step 11. Other inferred quantities can be found in the main structure array called `posterior`; see `Step 8`.     
++ The main results of the CaBBi are stored in the array `CaBBI` in `Step 11`. Other inferred quantities can be found in the main structure array called `posterior`; see `Step 8`.     
 
 To prevent the small fluctuation on the inferred membrane potential from being falsely detected as spiking events we reject all such fluctuations within the refractory period of the inferred spiking events. We any other threshold passing from negative to positive for the next 6 ms to prevent false spike detection from potential high frequency fluctuations in the inferred membrane potentials.
 
-$$
-\dot x = f(x,u,\phi)
-$$
-
-<!-- insert an image -->
-![]({{ site.baseurl }}/images/wiki/CaBBI/an-image.png)
-
-> **Image title**
-The image legend here
-
-<!-- insert an link -->
-[Rahmati et al. 2016](http://www.sciencedirect.com/science/article/pii/S1053811915004231){:target="_blank"}
-
-[see reference](http://www.sciencedirect.com/science/article/pii/S1053811915004231){:target="_blank"}
-
-[began first section tutorial]({{ site.baseurl }}/wiki/CaBBI/#First-level-header)
-
-<!-- make a list -->
-*  _italic_
-* __bold__
-* `monotype`
-
-<!-- display code -->
-
-```matlab
-% matlab comment
-demo_CaIBB
-```
 
 [1CaBBI]: http://journals.plos.org/ploscompbiol/article?id=info:doi/10.1371/journal.pcbi.1004736/
 [2VBA]: http://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1003441/
 
-References
+**References**:
+
 [1] [Rahmati V, Kirmse K, Marković D, Holthoff K, Kiebel SJ (2016) Inferring Neuronal Dynamics from Calcium Imaging Data Using Biophysical Models and Bayesian Inference. PLoS Comput Biol 12(2): e1004736. doi:10.1371/journal.pcbi.1004736](http://journals.plos.org/ploscompbiol/article?id=info:doi/10.1371/journal.pcbi.1004736) 
 
 [2] [J. Daunizeau, V. Adam, L. Rigoux (2014), VBA: a probabilistic treatment of nonlinear models for neurobiological and behavioural data. PLoS Comp Biol 10(1): e1003441](http://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1003441)
+***
