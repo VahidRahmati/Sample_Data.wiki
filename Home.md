@@ -33,7 +33,7 @@ The script will automatically remove the low frequency drifts from the given tra
 ## CaBBI demo codes
 The `demo_CaIBB_FHN` and `demo_CaIBB_QGIF` invert the FHN and QGIF generative models, respectively, for the given fluorescence trace. As sample fluorescence traces, these codes automatically download and then invert the traces which have been originally published by CaBBI ([see this link](https://figshare.com/s/e524c1d214d411e5869c06ec4b8d1f61)). The downloaded data contain eight traces, where to select each you can change the number of trace in `Step 1`; e.g. for the seventh trace: 
 ```` matlab
-Fluor_trace_name = 'fluorescence_data7';                          % file name of the fluorescence trace
+Fluor_trace_name = 'fluorescence_data7';              % file name of the fluorescence trace
 ````
 These *in-vitro* data were recorded from *neonatal* hippocampal tissues with a temporal precision of 22.6 Hz (the sampling rate; see `Step 2`). Note in this age, the fluorescence transients have relatively very slow rising phases, which makes the inversions effectively more difficult. The trace will be automatically pre-processed so that its slow temporal drifts are removed. The pre-processed trace is then used to invert the generative model; i.e. FHN model in `demo_CaIBB_FHN`, or QGIF model in `demo_CaIBB_QGIF`. After inversion, the inferred membrane potential, spiking event times, and [Ca2+] kinetics will be plotted in a new figure:
 
@@ -51,7 +51,7 @@ Each of the `demo_CaIBB_FHN` and `demo_CaIBB_QGIF` scripts have 11 steps (parts)
 + You can determine the sampling rate (in units of [Hz]) used to recorded the fluorescence trace in `Step 2`. This parameter determines the temporal resolution of the recorded fluorescence trace and is important for the inversion, as well as converting the inferred spiking times from units of [frame] to [ms]; see the last line of `Step 10`.
 + A polynomial de-trending method is provided in `Step 3` to remove the low frequency drifts from the given fluorescence trace ([Rahmati et al. 2016][1CaBBI]). In this step, you can select the degree of the polynomial (either 3 or 4) which will be fitted to the drifts; e.g. for the degree of 4, we set: 
 ```matlab
-degree = '4';                                                % Polynomial degree (4 or 3)
+degree = '4';               % Polynomial degree (4 or 3)
 ```
 + The main parameters of the generative model and the priors can be set in `Step 5` and `Step 7`. The internal parameters of the VBA-toolbox, including those for controlling the outputs which are displayed during inversion, can be set in `Step 6`. 
 + The displayed inferred [Ca2+] kinetics (see Figure 2) have been already added by [50] nM as the basal [Ca2+]. You can change this basal in `Step 9`:  
