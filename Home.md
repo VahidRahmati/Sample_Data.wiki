@@ -54,7 +54,7 @@ Each of the `demo_CaIBB_FHN` and `demo_CaIBB_QGIF` scripts have 11 steps (parts)
 degree = '4';                                                % Polynomial degree (4 or 3)
 ```
 + The main parameters of the generative model and the priors can be set in `Step 5` and `Step 7`. The internal parameters of the VBA-toolbox, including those for controlling the outputs which are displayed during inversion, can be set in `Step 6`. 
-+ The displayed inferred [Ca2+] kinetics (see Figure 2) have been already added by [50] nM as the baseline [Ca2+]; the [Ca2+] when neuron . You can change this baseline in `Step 9`:  
++ The displayed inferred [Ca2+] kinetics (see Figure 2) have been already added by [50] nM as the basal [Ca2+]. You can change this basal in `Step 9`:  
 ```matlab
 Calcium_basal = 50;         % in [nM], the basal [Ca2+] concentration  
 ```
@@ -62,16 +62,17 @@ Calcium_basal = 50;         % in [nM], the basal [Ca2+] concentration
 ```matlab
 Detection_threshold  = 0;         % the spike (or event) detection threshold
 ```
+Such a change can be useful as, e.g., sometimes the inferred spikes are just below the zero, so selecting a properly lower detection threshold value may increase the detection accuracy.
 + The refractory period for the inferred spiking events can be set in `Step 10`:
 ```matlab
 if (count > 1) && ( (j-indices(count-1)) > ceil(6/dt) )  
 ```
 by default it has been set to 6 ms. This means that after each detected spike event, all the threshold crossing fluctuations within this period will be discarded. Note such fluctuations can be due to the noise in the inferred membrane potentials.
 
-+ The main results of the CaBBi are stored in the array `CaBBI` in `Step 11`. Other inferred quantities can be found in the main structure array called `posterior`; see `Step 8`.     
-
-To prevent the small fluctuation on the inferred membrane potential from being falsely detected as spiking events we reject all such fluctuations within the refractory period of the inferred spiking events. We any other threshold passing from negative to positive for the next 6 ms to prevent false spike detection from potential high frequency fluctuations in the inferred membrane potentials.
-
++ The main results of the CaBBI are stored in an array called `CaBBI`, in `Step 11`. The rest of inferred quantities can be found in the main structure array called `posterior`; see `Step 8`. For example, to read out the inferred decay time-constant of the calcium transients (see also Eq. 17 in ) you can use:
+```matlab
+inferred_Tau_Ca = inF.Tau_Ca0*exp(posterior.muTheta(1))*(1000/sampling_rate)/dt     % in [ms]
+```
 
 [1CaBBI]: http://journals.plos.org/ploscompbiol/article?id=info:doi/10.1371/journal.pcbi.1004736/
 [2VBA]: http://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1003441/
@@ -82,3 +83,8 @@ To prevent the small fluctuation on the inferred membrane potential from being f
 
 [2] [J. Daunizeau, V. Adam, L. Rigoux (2014), VBA: a probabilistic treatment of nonlinear models for neurobiological and behavioural data. PLoS Comp Biol 10(1): e1003441](http://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1003441)
 ***
+
+
+***
+author: [Vahid Rahmati](vahidrahmati92@gmail.com)
+date: June, 2016
