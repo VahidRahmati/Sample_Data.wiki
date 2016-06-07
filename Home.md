@@ -71,7 +71,7 @@ by default it has been set to 6 ms. This means that after each detected spike ev
 
 + The main results of the CaBBI are stored in an array called `CaBBI`, in `Step 11`. The rest of inferred quantities can be found in the main structure array called `posterior`; see `Step 8`. For example, to read out the inferred decay time-constant of the calcium transients (see also Eq. 17 in ) you can use:
 ```matlab
-inferred_Tau_Ca = inF.Tau_Ca0*exp(posterior.muTheta(1))*(1000/sampling_rate)/dt     % in [ms]
+inferred_Tau_Ca = inF.Tau_Ca0*exp(posterior.muTheta(1))*(1/sampling_rate)/dt   % in [sec]
 ```
 
 [1CaBBI]: http://journals.plos.org/ploscompbiol/article?id=info:doi/10.1371/journal.pcbi.1004736/
@@ -84,7 +84,5 @@ inferred_Tau_Ca = inF.Tau_Ca0*exp(posterior.muTheta(1))*(1000/sampling_rate)/dt 
 [2] [J. Daunizeau, V. Adam, L. Rigoux (2014), VBA: a probabilistic treatment of nonlinear models for neurobiological and behavioural data. PLoS Comp Biol 10(1): e1003441](http://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1003441)
 ***
 
-
-***
-author: [Vahid Rahmati](vahidrahmati92@gmail.com)
-date: June, 2016
+*Last modified*: June 2016
+*author*: [Vahid Rahmati](https://www.researchgate.net/profile/Vahid_Rahmati3) (vahidrahmati92@gmail.com)
