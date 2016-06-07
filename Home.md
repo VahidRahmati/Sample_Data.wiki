@@ -86,4 +86,4 @@ inferred_Tau_Ca = inF.Tau_Ca0*exp(posterior.muTheta(1))*(1/sampling_rate)/dt   %
 
 *Last modified*: June 2016
 
-*author*: [Vahid Rahmati](https://www.researchgate.net/profile/Vahid_Rahmati3), (vahidrahmati92@gmail.com)
+*Author*: [Vahid Rahmati](https://www.researchgate.net/profile/Vahid_Rahmati3), (vahidrahmati92@gmail.com)
