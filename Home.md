@@ -33,9 +33,9 @@ The script will automatically remove the low frequency drifts from the given tra
 ## CaBBI demo codes
 The `demo_CaIBB_FHN` and `demo_CaIBB_QGIF` invert the FHN and QGIF generative models, respectively, for the given fluorescence trace. As sample fluorescence traces, these codes automatically download and then invert the traces which have been originally published by CaBBI ([see this link](https://figshare.com/s/e524c1d214d411e5869c06ec4b8d1f61)). The downloaded data contain eight traces, where to select each you can change the number of trace in `Step 1`; e.g. for the seventh trace: 
 ```` matlab
-Fluor_trace_name = 'fluorescence_data7';                                   % file name of the fluorescence trace
+Fluor_trace_name = 'fluorescence_data7';                          % file name of the fluorescence trace
 ````
-These *in-vitro* data were recorded from **neonatal** hippocampal tissues with a temporal precision of 22.6 Hz (the sampling rate; see `Step 2`). Note in this age, the fluorescence transients have relatively very slow rising phases, which makes the inversions effectively more difficult. The trace will be automatically pre-processed so that its slow temporal drifts are removed. The pre-processed trace is then used to invert the generative model; i.e. FHN model in `demo_CaIBB_FHN`, or QGIF model in `demo_CaIBB_QGIF`. After inversion, the inferred membrane potential, spiking event times, and [Ca2+] kinetics will be plotted in a new figure:
+These *in-vitro* data were recorded from *neonatal* hippocampal tissues with a temporal precision of 22.6 Hz (the sampling rate; see `Step 2`). Note in this age, the fluorescence transients have relatively very slow rising phases, which makes the inversions effectively more difficult. The trace will be automatically pre-processed so that its slow temporal drifts are removed. The pre-processed trace is then used to invert the generative model; i.e. FHN model in `demo_CaIBB_FHN`, or QGIF model in `demo_CaIBB_QGIF`. After inversion, the inferred membrane potential, spiking event times, and [Ca2+] kinetics will be plotted in a new figure:
 
 <!-- insert an image -->
 <p align="center">
