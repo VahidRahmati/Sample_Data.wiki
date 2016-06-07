@@ -69,7 +69,7 @@ if (count > 1) && ( (j-indices(count-1)) > ceil(6/dt) )
 ```
 by default it has been set to 6 ms. This means that after each detected spike event, all the threshold crossing fluctuations within this period will be discarded. Note such fluctuations can be due to the noise in the inferred membrane potentials.
 
-+ The main results of the CaBBI are stored in an array called `CaBBI`, in `Step 11`. The rest of inferred quantities can be found in the main structure array called `posterior`; see `Step 8`. For example, to read out the inferred decay time-constant of the calcium transients (see also Eq. 17 in ) you can use:
++ The main results of the CaBBI are stored in an array called `CaBBI`, in `Step 11`. The rest of inferred quantities can be found in the main structure array called `posterior`; see `Step 8`. For example, to read out the inferred decay time-constant of the calcium transients (see also Eq. 17 in ([Rahmati et al. 2016][1CaBBI])) you can use:
 ```matlab
 inferred_Tau_Ca = inF.Tau_Ca0*exp(posterior.muTheta(1))*(1/sampling_rate)/dt   % in [sec]
 ```
