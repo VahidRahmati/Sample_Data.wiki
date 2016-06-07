@@ -43,16 +43,18 @@ These *in-vitro* data were recorded from *neonatal* hippocampal tissues with a t
 </p>
 
 > **Figure 2. Sample results of the CaBBI**
-Sample results of the `demo_CaIBB_FHN`. First row: the  pre-processed fluorescence trace, Second row: the inferred [Ca2+] kinetics, Third row: the inferred membrane potentials, Fourth row: the inferred spiking event times, obtained by thresholding the inferred membrane potentials. Note the depicted inferred [Ca2+] kinetics (second row) and membrane potentials (third row) show their corresponding posterior means. The black dashed line is the spike (or event) detection threshold (see `Step 10`).  
+Sample results of the `demo_CaIBB_FHN`. First row: the  pre-processed fluorescence trace, Second row: the inferred [Ca2+] kinetics, Third row: the inferred membrane potentials, Fourth row: the inferred spiking event times, obtained by thresholding the inferred membrane potentials. Note the depicted inferred [Ca2+] kinetics (second row) and membrane potentials (third row) show their corresponding posterior means. The black dashed line is the spike (or event) detection threshold has been set to zero (see `Step 10`).  
 
-
-The main inferred quantities can be found in the structure array called `CaBBI` (see `Step 11`); including the pre-processed trace, and the inferred membrane potentials and [Ca2+] kinetics. This array also contains the inferred spiking event times in both units of [ms] and [frame]. Note the inferred times in [ms] are based on the sampling rate of the recordings, which needs to be set in `Step 2`.   
+The main inferred quantities can be found in the structure array called `CaBBI` (see `Step 11`), including the pre-processed trace, and the inferred membrane potentials and [Ca2+] kinetics. This array also contains the inferred spiking event times in both units of [ms] and [frame]. Note the inferred times in [ms] are based on the sampling rate of the recordings, which needs to be set in `Step 2`.   
 Each of the `demo_CaIBB_FHN` and `demo_CaIBB_QGIF` scripts have 11 steps (parts), and each line is explained in a comment next to it. Nevertheless, here we briefly point to some hints:
 + The fluorescence trace is imported in `Step 1`, where you need to set the directory to its file.
-+ You can determine the sampling rate (in units of [Hz]) used to recorded the fluorescence trace in `Step 2`. This parameter determines the temporal resolution of the recorded fluorescence trace and is important for the inversion, as well as the converting the inferred spiking times from units of [frame] to [ms]; see `Step 11`.
-+ A polynomial de-trending method is provided in `Step 4` to remove the low frequency drifts from the given fluorescence trace ([Rahmati et al. 2016][1CaBBI]). In this step, you can select the degree of the polynomial which will be fitted to the drifts; either 3 or 4.
-+ The main parameters of the generative model and the priors can be set in `Step 5` and `Step 7`. The internal parameters of the VBA-toolbox, including those for controlling the outputs which are displayed during inversion, can be set in `Step 7`.
-+ The displayed inferred [Ca2+] kinetics (see Figure 2) have been already added by [50] nM as the baseline [Ca2+]. You can change this baseline in `Step 9`:  
++ You can determine the sampling rate (in units of [Hz]) used to recorded the fluorescence trace in `Step 2`. This parameter determines the temporal resolution of the recorded fluorescence trace and is important for the inversion, as well as converting the inferred spiking times from units of [frame] to [ms]; see the last line of `Step 10`.
++ A polynomial de-trending method is provided in `Step 3` to remove the low frequency drifts from the given fluorescence trace ([Rahmati et al. 2016][1CaBBI]). In this step, you can select the degree of the polynomial (either 3 or 4) which will be fitted to the drifts; e.g. for the degree of 4, we set: 
+```matlab
+degree = '4';                                                % Polynomial degree (4 or 3)
+```
++ The main parameters of the generative model and the priors can be set in `Step 5` and `Step 7`. The internal parameters of the VBA-toolbox, including those for controlling the outputs which are displayed during inversion, can be set in `Step 6`. 
++ The displayed inferred [Ca2+] kinetics (see Figure 2) have been already added by [50] nM as the baseline [Ca2+]; the [Ca2+] when neuron . You can change this baseline in `Step 9`:  
 ```matlab
 Calcium_basal = 50;         % in [nM], the basal [Ca2+] concentration  
 ```
